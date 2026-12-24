@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Una carta de Navidad muy especial para Maritza, mi mona hermosa." />
+  <meta name="theme-color" content="#191114" />
+  <title>Feliz Navidad, Maritza · Mi mona hermosa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="locked">
+  <!-- Lienzo de nieve sutil -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <!-- Lienzo de destellos / confeti dorado para la sorpresa -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Música de fondo -->
+  <audio id="bg-music" loop preload="auto">
+    <source
+      src="./assets/audio/Martin%20Garrix%20feat.%20Bonn%20-%20High%20On%20Life%20(Official%20Video).mp3"
+      type="audio/mpeg"
+    />
+  </audio>
+
+  <!-- Controles flotantes (música y nieve) -->
+  <div id="floating-controls" class="floating-controls" hidden>
+    <button
+      id="music-toggle"
+      class="floating-control"
+      type="button"
+      aria-label="Pausar o reproducir música"
+      aria-pressed="false"
+      title="High On Life — Martin Garrix"
+    >
+      <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+      <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+    </button>
+
+    <button
+      id="snow-toggle"
+      class="floating-control"
+      type="button"
+      aria-label="Pausar o activar nieve"
+      title="Nieve"
+    >
+      <span class="control-icon" aria-hidden="true">❄</span>
+    </button>
+  </div>
+
+  <!-- ==================== PANTALLA DE SOBRE ==================== -->
+  <section id="envelope-screen" class="envelope-screen" aria-label="Sobre de la carta">
+    <div class="envelope-ambient"></div>
+    <div class="envelope-wrapper">
+      <p class="envelope-eyebrow">24 DE DICIEMBRE · NAVIDAD</p>
+
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir la carta para Maritza">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter-preview">
+          <p class="preview-script">Para mi mona hermosa…</p>
+          <p class="preview-sub">Tengo algo que decirte</p>
+        </div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <button class="wax-seal" id="open-letter-btn" type="button" aria-label="Romper el sello y abrir la carta">
+          <span class="seal-inner">M</span>
+        </button>
+      </div>
+
+      <div class="envelope-caption">
+        <h1 class="envelope-title">Para Maritza</h1>
+        <p class="envelope-subtitle">Mi mona hermosa</p>
+        <p class="envelope-hint">Toca el sello dorado para abrir tu carta</p>
+        <p class="envelope-audio-hint">♫ Mejor con sonido</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+  <main id="main-content" class="main-content" hidden>
+    <!-- Hero -->
+    <header class="hero reveal">
+      <div class="hero-ornament" aria-hidden="true">
+        <span class="ornament-line"></span>
+        <span class="ornament-star">✦</span>
+        <span class="ornament-line"></span>
+      </div>
+      <p class="hero-kicker">Feliz Navidad · Con todo mi amor</p>
+      <h1 class="hero-title">Para ti, Maritza</h1>
+      <p class="hero-script">mi mona hermosa</p>
+      <p class="hero-lead">
+        Quise guardar un pedacito de lo que siento por ti en esta carta,
+        junto a algunos de los recuerdos que más atesoro a tu lado.
+      </p>
+      <a href="#carta" class="scroll-cue" aria-label="Leer la carta">
+        <span>Leer mi carta</span>
+        <span class="scroll-arrow" aria-hidden="true">↓</span>
+      </a>
+    </header>
+
+    <!-- La Carta -->
+    <section id="carta" class="letter-section" aria-labelledby="letter-heading">
+      <article class="letter-paper reveal">
+        <div class="paper-corner top-left" aria-hidden="true"></div>
+        <div class="paper-corner top-right" aria-hidden="true"></div>
+        <div class="paper-corner bottom-left" aria-hidden="true"></div>
+        <div class="paper-corner bottom-right" aria-hidden="true"></div>
+
+        <p class="letter-date">24 de diciembre · Navidad</p>
+        <h2 id="letter-heading" class="letter-salutation">Mi mona hermosa,</h2>
+
+        <div class="letter-body">
+          <p>
+            Hoy no quería dejar pasar esta Navidad sin detenerme un momento para
+            escribirte con el corazón en la mano y darte las gracias por existir en
+            mi vida de una forma tan bonita.
+          </p>
+
+          <p>
+            Gracias por ser tan especial. Por la manera en la que iluminas cualquier
+            lugar al que llegas, por tu sonrisa que me devuelve la calma y por
+            convertir hasta los días más sencillos en recuerdos que siempre voy a
+            querer volver a vivir contigo.
+          </p>
+
+          <p>
+            Gracias, de verdad, por <strong>siempre apoyarme en todo</strong>. En los
+            momentos fáciles en los que todo sale bien, pero sobre todo en los días
+            difíciles, cuando un abrazo tuyo, una palabra o simplemente saber que
+            estás ahí me recuerda que nunca estoy solo. Tener tu compañía es uno de
+            los regalos más grandes que me ha dado la vida.
+          </p>
+
+          <blockquote class="letter-quote">
+            “Gracias por ser mi paz, mi equipo, mi risa favorita y la persona más
+            linda con la que puedo compartir el camino.”
+          </blockquote>
+
+          <p>
+            Cuando miro atrás y recuerdo todo lo que hemos vivido —desde las noches
+            de risas y mascarillas, las tardes bajo los árboles, los paseos en carro
+            y cada aventura frente al mar—, me doy cuenta de la suerte tan grande que
+            tengo de caminar contigo.
+          </p>
+
+          <p>
+            Te mereces una Navidad llena de amor, tranquilidad y cosas bonitas, igual
+            de bonitas que todo lo que tú me regalas cada día solo con ser tú.
+          </p>
+
+          <p class="letter-wish">
+            ¡Feliz Navidad, Maritza! Que esta noche y todo lo que viene sigan siendo
+            nuestros.
+          </p>
+        </div>
+
+        <footer class="letter-signature">
+          <p class="sig-closing">Con todo mi amor, siempre,</p>
+          <!-- Si deseas poner tu nombre, reemplaza el texto de abajo -->
+          <p class="sig-name">Quien te ama inmensamente</p>
+          <span class="sig-heart" aria-hidden="true">✦ ♥ ✦</span>
+        </footer>
+      </article>
+    </section>
+
+    <!-- Galería de Fotos -->
+    <section id="recuerdos" class="gallery-section" aria-labelledby="gallery-heading">
+      <div class="section-header reveal">
+        <p class="section-kicker">Nuestros recuerdos</p>
+        <h2 id="gallery-heading" class="section-title">Pequeños instantes contigo</h2>
+        <p class="section-subtitle">
+          Toca cualquier foto para verla en grande.
+        </p>
+      </div>
+
+      <div class="polaroid-grid">
+        <figure class="polaroid polaroid-wide reveal" style="--tilt: -1.4deg;" data-index="0">
+          <button class="polaroid-btn" type="button" aria-label="Ampliar foto: Noches de risas y mascarillas">
+            <div class="polaroid-frame frame-landscape">
+              <img
+                src="./assets/img/foto-1.jpg"
+                alt="Nosotros con mascarilla negra y un besito en la mejilla"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>
+              <span class="cap-title">Noches de risas y mascarillas</span>
+              <span class="cap-date">Enero 2024</span>
+            </figcaption>
+          </button>
+        </figure>
+
+        <figure class="polaroid reveal" style="--tilt: 1.6deg;" data-index="1">
+          <button class="polaroid-btn" type="button" aria-label="Ampliar foto: Bajo los árboles y las lucecitas">
+            <div class="polaroid-frame frame-portrait">
+              <img
+                src="./assets/img/foto-2.jpg"
+                alt="Selfie juntos bajo árboles altos con luces"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>
+              <span class="cap-title">Bajo los árboles y las lucecitas</span>
+              <span class="cap-date">Enero 2024</span>
+            </figcaption>
+          </button>
+        </figure>
+
+        <figure class="polaroid reveal" style="--tilt: -1.2deg;" data-index="2">
+          <button class="polaroid-btn" type="button" aria-label="Ampliar foto: Mi sonrisa favorita">
+            <div class="polaroid-frame frame-portrait">
+              <img
+                src="./assets/img/foto-3.jpg"
+                alt="Selfie abrazados sonriendo juntos"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>
+              <span class="cap-title">Mi lugar y mi sonrisa favorita</span>
+              <span class="cap-date">Octubre 2024</span>
+            </figcaption>
+          </button>
+        </figure>
+
+        <figure class="polaroid reveal" style="--tilt: 1.3deg;" data-index="3">
+          <button class="polaroid-btn" type="button" aria-label="Ampliar foto: Mi mona hermosa en cada viaje">
+            <div class="polaroid-frame frame-portrait">
+              <img
+                src="./assets/img/foto-4.jpg"
+                alt="Maritza sonriendo dentro del carro"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>
+              <span class="cap-title">Mi mona hermosa en cada viaje</span>
+              <span class="cap-date">Julio 2025</span>
+            </figcaption>
+          </button>
+        </figure>
+
+        <figure class="polaroid reveal" style="--tilt: -1.5deg;" data-index="4">
+          <button class="polaroid-btn" type="button" aria-label="Ampliar foto: Aventuras juntos en el mar">
+            <div class="polaroid-frame frame-portrait">
+              <img
+                src="./assets/img/foto-5.jpg"
+                alt="Los dos juntos en moto acuática en el mar turquesa"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>
+              <span class="cap-title">Aventuras juntos en el mar</span>
+              <span class="cap-date">Abril 2026</span>
+            </figcaption>
+          </button>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Sorpresa del Regalo -->
+    <section id="sorpresa" class="gift-section" aria-labelledby="gift-heading">
+      <div class="section-header reveal">
+        <p class="section-kicker">Una última cosa…</p>
+        <h2 id="gift-heading" class="section-title">Tengo una sorpresa para ti</h2>
+        <p class="section-subtitle" id="gift-instruction">
+          Toca la caja de regalo para descubrir tu pista de Navidad.
+        </p>
+      </div>
+
+      <div class="gift-stage reveal">
+        <div class="gift-glow" aria-hidden="true"></div>
+
+        <button
+          id="gift-box"
+          class="gift-box"
+          type="button"
+          aria-expanded="false"
+          aria-controls="gift-reveal-card"
+          aria-label="Abrir la sorpresa de Navidad"
+        >
+          <span class="gift-lid">
+            <span class="gift-bow bow-left"></span>
+            <span class="gift-bow bow-right"></span>
+            <span class="gift-bow-center"></span>
+          </span>
+          <span class="gift-body">
+            <span class="gift-ribbon-v"></span>
+            <span class="gift-ribbon-h"></span>
+          </span>
+        </button>
+
+        <div id="gift-reveal-card" class="gift-reveal-card" aria-live="polite" hidden>
+          <p class="reveal-badge">✦ Pista de Navidad ✦</p>
+          <h3 class="reveal-headline">¡Sorpresa, mi mona hermosa!</h3>
+          <p class="reveal-message">
+            Antes de cerrar esta carta, ve a mirar con cuidado…
+          </p>
+          <p class="reveal-location">
+            Hay un regalo esperándote por descubrir<br />
+            <strong>abajo del televisor</strong>
+          </p>
+          <p class="reveal-note">
+            Lo elegí pensando en ti y en cuánto te mereces sentirte consentida y querida hoy y siempre.
+          </p>
+          <button id="replay-confetti-btn" class="replay-btn" type="button">
+            Celebrar otra vez ✦
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="hero-ornament small" aria-hidden="true">
+        <span class="ornament-line"></span>
+        <span class="ornament-star">✦</span>
+        <span class="ornament-line"></span>
+      </div>
+      <p class="footer-script">Feliz Navidad, Maritza</p>
+      <p class="footer-sub">Hecho con todo mi amor para mi mona hermosa · 24 de diciembre</p>
+    </footer>
+  </main>
+
+  <!-- Lightbox para ver fotos en grande -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de la foto" hidden>
+    <div class="lightbox-backdrop"></div>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Cerrar">×</button>
+    <button class="lightbox-nav prev" id="lightbox-prev" type="button" aria-label="Foto anterior">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox-nav next" id="lightbox-next" type="button" aria-label="Siguiente foto">›</button>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
